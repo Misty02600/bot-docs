@@ -1,0 +1,7 @@
+[project]
+name = "nonebot-adapter-onebot-docs"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = ["nb-autodoc>=1.0.3", "nonebot-adapter-onebot>=2.4.6"]

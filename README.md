@@ -1,38 +1,50 @@
-# Bot-Docs
+# Bot Docs
 
-这是一个为 AI 索引提供最新 API 信息的文档库。
+这是一个给人和 AI 共用的机器人开发文档库。
 
-## 📁 文档结构
+它现在分成两层：
 
-```
+- `official/`
+  - 上游官方文档、API 规范和同步脚本
+  - 尽量保持接近原始来源，不在这里混入项目决策
+- `notes/`
+  - 基于官方资料和实际验证整理出的平台事实、工程结论和实现配方
+  - 用来沉淀可复用的“我们怎么做”
+
+稳定入口见 [index.md](./index.md)。
+
+## 目录结构
+
+```text
 bot-docs/
-├── napcat/              # NapCat API 文档
-│   └── api.openapi.json # OpenAPI 规范文件
-├── nonebot-onebot-adapter/  # NoneBot OneBot 适配器
-│   └── docs/            # 适配器使用文档
-└── nonebot2/            # NoneBot2 框架
-    └── docs/            # 框架核心文档
+├── index.md
+├── official/
+│   ├── napcat/
+│   ├── nonebot-onebot-adapter/
+│   └── nonebot2/
+└── notes/
+    ├── platforms/
+    │   └── onebot11/
+    │       └── napcat/
+    └── recipes/
+        └── onebot11/
 ```
 
-## 📚 文档内容
+## 使用方式
 
-### NapCat
-- NapCat 的 OpenAPI 规范文件，定义了可用的 API 接口
+- 查官方接口、类型、框架行为：先看 `official/`
+- 沉淀平台事实、缓存行为、限制条件：写进 `notes/platforms/`
+- 沉淀跨项目可复用的工程实践：写进 `notes/recipes/`
 
-### NoneBot-OneBot-Adapter
-- OneBot 协议适配器的使用文档
-- 包含 Bot、Event、Message、Config 等模块说明
+## 文档约定
 
-### NoneBot2
-- NoneBot2 框架官方文档
-- 包含快速入门、进阶教程、API 参考、最佳实践等
-
-## 🎯 用途
-
-为 AI 助手提供上下文索引，以便在开发 NoneBot 相关项目时获取准确的 API 信息和使用指南。
-
-## 🔄 更新
-
-文档从各项目官方源同步，可使用提供的脚本进行更新：
-- `clone-docs.bat` / `clone-docs.sh` - 克隆文档
-- `generate-api.bat` / `generate-api.sh` - 生成 API 文档
+- `official/` 里的内容优先保持原样，不把项目特定结论写进去
+- `notes/platforms/` 写“平台本身怎么工作”
+- `notes/recipes/` 写“因此我们在项目里怎么做”
+- 每篇 `notes/` 文档尽量包含：
+  - 适用范围
+  - 已确认事实
+  - 工程决策
+  - 不推荐做法
+  - 最小测试清单
+  - 最后验证时间
